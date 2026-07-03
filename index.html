@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiet</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b1d35;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.caja{
+background:#17365f;
+padding:30px;
+border-radius:20px;
+width:320px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h1{
+margin-top:0;
+font-size:40px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+width:95%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#58b8ff;
+font-size:16px;
+cursor:pointer;
+}
+
+#info{
+margin-top:20px;
+}
+
+#racha{
+font-size:22px;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="caja">
+
+<h1>Quiet</h1>
+
+<p>Elegí tu hora para dormir</p>
+
+<input id="hora" type="time">
+
+<button onclick="guardar()">
+Guardar horario
+</button>
+
+<div id="info">
+Todavía no configuraste un horario.
+</div>
+
+<div id="racha">
+🔥 Racha: <span id="dias">0</span> días
+</div>
+
+<button onclick="sumarRacha()">
+Simular día cumplido
+</button>
+
+<button onclick="reiniciar()">
+Reiniciar racha
+</button>
+
+</div>
+
+<script>
+
+let hora=localStorage.getItem("hora");
+let racha=Number(localStorage.getItem("racha"))||0;
+
+if(hora){
+
+document.getElementById("hora").value=hora;
+
+document.getElementById("info").innerHTML=
+"Tu hora para dormir es <b>"+hora+"</b>";
+
+}
+
+document.getElementById("dias").textContent=racha;
+
+function guardar(){
+
+hora=document.getElementById("hora").value;
+
+localStorage.setItem("hora",hora);
+
+document.getElementById("info").innerHTML=
+"Tu hora para dormir es <b>"+hora+"</b>";
+
+}
+
+function sumarRacha(){
+
+racha++;
+
+localStorage.setItem("racha",racha);
+
+document.getElementById("dias").textContent=racha;
+
+}
+
+function reiniciar(){
+
+racha=0;
+
+localStorage.setItem("racha",0);
+
+document.getElementById("dias").textContent=0;
+
+}
+
+</script>
+
+</body>
+  </html>
